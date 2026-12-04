@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #fff0f3);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            text-align: center;
+            color: #fb6f92;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        form {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(251, 111, 146, 0.2);
+        }
+        fieldset {
+            border: 2px solid #ff8fab;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff5f7;
+        }
+        legend {
+            color: white;
+            background: #fb6f92;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="tel"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1.5px solid #ffccd5;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #fb6f92;
+            box-shadow: 0 0 5px rgba(251,111,146,0.3);
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin: 5px;
+            accent-color: #fb6f92;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #fb6f92;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        .terms {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .buttons {
+            text-align: center;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        button[type="submit"] {
+            background: #fb6f92;
+            color: white;
+        }
+        button[type="submit"]:hover {
+            background: #e75480;
+            transform: scale(1.05);
+        }
+        button[type="reset"] {
+            background: white;
+            color: #fb6f92;
+            border: 2px solid #fb6f92;
+        }
+        button[type="reset"]:hover {
+            background: #ffe5ec;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>User Registration</h1>
+    <p class="subtitle">Create your account in 1 minute ✨</p>
+
+    <form action="/register" method="POST" enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required minlength="3"><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required minlength="8"><br>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input type="password" id="confirm-password" name="confirm-password" required minlength="8"><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact Information</legend>
+
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 059-123-4567" required><br>
+
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address" rows="3" cols="40"></textarea><br>
+
+            <label for="city">City:</label>
+            <select id="city" name="city" required>
+                <option value="">-- Select City --</option>
+                <option value="Gaza">Gaza</option>
+                <option value="Khan Younis">Khan Younis</option>
+                <option value="Rafah">Rafah</option>
+                <option value="Deir al-Balah">Deir al-Balah</option>
+                <option value="Jabalia">Jabalia</option>
+            </select><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferences</legend>
+
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label><br><br>
+
+            <input type="checkbox" id="coding" name="interests" value="Coding">
+            <label for="coding">Coding</label>
+
+            <input type="checkbox" id="design" name="interests" value="Design">
+            <label for="design">Design</label>
+
+            <input type="checkbox" id="gaming" name="interests" value="Gaming">
+            <label for="gaming">Gaming</label>
+
+            <input type="checkbox" id="reading" name="interests" value="Reading">
+            <label for="reading">Reading</label>
+
+            <input type="checkbox" id="sports" name="interests" value="Sports">
+            <label for="sports">Sports</label><br><br>
+
+            <label for="skill">Skill Level (1-10):</label>
+            <input type="range" id="skill" name="skill" min="1" max="10" value="5"><br>
+        </fieldset>
+
+        <label for="photo">Profile Picture:</label>
+        <input type="file" id="photo" name="photo" accept="image/*"><br>
+
+        <div class="terms">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the Terms and Conditions</label>
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Register</button>
+            <button type="reset">Clear Form</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
